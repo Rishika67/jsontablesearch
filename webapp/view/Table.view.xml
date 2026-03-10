@@ -1,0 +1,88 @@
+<mvc:View controllerName="app.tablesearch.controller.Table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form">
+
+  <Page id="page" title="{i18n>title}" class="sapUiResponsiveContentPadding">
+
+
+    <l:Grid
+      defaultSpan="L2 M6 S12"
+      hSpacing="1"
+      vSpacing="1"
+      containerQuery="true"
+      width="100%"
+      class="sapUiSmallMarginBottom">
+      
+
+      <l:content>
+        <VBox>
+          <Label text="Airline"/>
+          <Input id="inAirline" width="100%" showValueHelp="true" valueHelpRequest=".onValueHelpRequest"/>
+        </VBox>
+
+        <VBox>
+          <Label text="Connection Number"/>
+          <Input id="inConn" width="100%" showValueHelp="true" valueHelpRequest=".onValueHelpRequest"/>
+        </VBox>
+
+        <VBox>
+          <Label text="Depart city"/>
+          <Input id="inDepart" width="100%" showValueHelp="true" valueHelpRequest=".onValueHelpRequest"/>
+        </VBox>
+
+      
+        <VBox>
+          <Label text="Arrival city"/>
+          <Input id="inArrival" width="100%" showValueHelp="true" valueHelpRequest=".onValueHelpRequest"/>
+        </VBox>
+
+        
+        <VBox>
+          <Label text=" "/> 
+          <OverflowToolbar width="100%">
+           
+            <Button text="Adapt Filters" type="Transparent" press=".openFilterFragment"/>
+            <Button text="Go" type="Emphasized" press=".onSearch" class="goBtn"/>
+          </OverflowToolbar>
+        </VBox>
+      </l:content>
+    </l:Grid>
+
+    <Table id="airlineTable"
+           items="{/connections}"
+           autoPopinMode="true"
+           sticky="HeaderToolbar,ColumnHeaders"
+           growing="true" growingScrollToLoad="true"
+           class="sapUiSmallMarginTop">
+
+      <columns>
+        <Column demandPopin="true" minScreenWidth="Tablet">
+          <Text text="Airline"/>
+        </Column>
+        <Column demandPopin="true" minScreenWidth="Desktop">
+          <Text text="Connection Number"/>
+        </Column>
+        <Column demandPopin="true" minScreenWidth="Tablet">
+          <Text text="Depart city"/>
+        </Column>
+        <Column demandPopin="true" minScreenWidth="Tablet">
+          <Text text="Arrival city"/>
+        </Column>
+      </columns>
+
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{airline}"/>
+            <ObjectIdentifier title="{connectionNumber}"/>
+            <Text text="{departCity}"/>
+            <Text text="{arrivalCity}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+
+  </Page>
+</mvc:View>

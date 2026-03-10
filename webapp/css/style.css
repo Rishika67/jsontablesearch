@@ -1,0 +1,39 @@
+/* Enter your custom styles here/* Light blue container behind the filter area */
+.blueBox {
+  background-color: #e5f2ff;    /* Soft blue */
+  padding: 20px;
+  border-radius: 8px;
+}
+ 
+/* Center the filter row and control spacing */
+.filterRow {
+  gap: 20px;                    /* Modern spacing between children */
+}
+ 
+/* Fallback spacing for older UI5 where gap may not apply */
+.filterRow > .sapMFlexItem,
+.filterRow > .sapMFlexBoxBGTransparent,
+.filterRow > .sapMFlexBox {
+  margin-right: 20px;
+}
+ 
+/* Make labels tighter and aligned like the screenshot */
+.sapMLabel {
+  margin-bottom: 4px;
+}
+ 
+/* Put a small space before Go */
+.goBtn {
+  margin-left: 10px;
+}
+ 
+/* Optional: add a subtle divider gap between filter area and table */
+.sectionGap {
+  height: 10px;
+}
+ 
+/* Table tweaks to mimic screenshot density */
+.sapMListTbl .sapMText,
+.sapMListTblCell {
+  font-size: 0.875rem;
+}
